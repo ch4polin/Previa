@@ -1,0 +1,35 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vipflix",
+  "keep_vars": true,
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "49abaf4e35cbd32209cf03f0e4c4e8cb"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vipflix_db"
+    }
+  ],
+  // R2 reservado para uso futuro. Não ativar sem autorização.
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA",
+  //     "bucket_name": "vipflix-media"
+  //   }
+  // ],
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  }
+}
